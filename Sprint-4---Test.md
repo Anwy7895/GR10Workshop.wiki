@@ -118,3 +118,52 @@ public class Sensor extends Unit {
     ...
 }
 ```
+
+**Krav F10 - Hente værdi fra specifik sensor**
+
+Sensor klassen har også en getValue metode, som bliver overskrevet af de klasser, som nedarver fra Sensor.
+
+```java
+public class Sensor extends Unit {
+    protected double value;
+
+    public Sensor(String name, int id, String type, double value) {
+        super(name, id);
+        this.type = type;
+        this.value = value;
+    }
+    
+    double getValue() {
+        return value;
+    }
+    
+    void setValue(double value) {
+        this.value = value;
+    }
+
+    ...
+}
+```
+
+**Krav F11 - Ændring af aktuatorværdi & krav F12 - hent aktuatorværdi**
+
+```java
+public class Actuator extends Unit {
+    protected double value;
+    
+    public Actuator(String name, int id, double value) {
+        super(name, id);
+        this.value = value;
+    }
+    
+    void setValue(double value) {
+        this.value = value;
+    }
+    
+    double getValue() {
+        return value;
+    }
+
+    ...
+}
+```
